@@ -93,6 +93,7 @@ function reload() {
 }
 
 #start-menu-title-bar {
+    background: linear-gradient(0deg, navy, #1084d0);
     font-size: large;
     color: silver;
     padding: 5px;
