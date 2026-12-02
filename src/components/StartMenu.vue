@@ -74,6 +74,7 @@ function reload() {
 #start-menu-up {
     display: flex;
     flex-direction: column;
+    align-items: flex-end;
     position: relative;
     min-height: 380px;
     height: auto;
@@ -86,7 +87,9 @@ function reload() {
 #buttonstart {
     display: flex;
     flex-direction: column;
+    align-items: flex-end;
     flex: 1 1 auto;
+    width: 100%;
 }
 
 #start-menu-title-bar {
@@ -98,7 +101,7 @@ function reload() {
     height: 30px;
     transform-origin: left top;
     position: absolute;
-    top: 388px;
+    top: 100%;
     left: 3px;
     box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #dfdfdf, inset -2px -2px grey, inset 2px 2px #fff;
 }
