@@ -1,6 +1,6 @@
 <template>
-    <div v-if="isOpen" class="window" id="start-menu-up">
-        <div class="title-bar" id="start-menu-title-bar">
+    <div v-if="isOpen" class="window" id="start-menu-up" ref="menuEl">
+        <div class="title-bar" id="start-menu-title-bar" :style="{ width: menuWidth + 'px' }">
             <span class="start-menu-title">WDNMD 98 Simulator for NAVI</span>
         </div>
         <div id="buttonstart">
@@ -53,10 +53,24 @@
 import "98.css"
 import { useRouter } from 'vue-router';
 const router = useRouter()
-import { defineProps, inject } from 'vue';
+import { defineProps, inject, ref, onMounted, onBeforeUnmount } from 'vue';
 const props = defineProps({
     isOpen: Boolean
 });
+
+// 竖排标题条长度跟着菜单高度走（rotate 后 width 就是竖向长度）
+const menuEl = ref(null);
+const menuWidth = ref(370);
+let ro = null;
+onMounted(() => {
+    if (!menuEl.value) return;
+    ro = new ResizeObserver((entries) => {
+        const h = Math.round(entries[0].contentRect.height);
+        menuWidth.value = Math.max(h - 10, 100);
+    });
+    ro.observe(menuEl.value);
+});
+onBeforeUnmount(() => { if (ro) ro.disconnect(); });
 
 //下面为控制窗口的开启
 const updateWindowStatus = inject('updateWindowStatus');
@@ -93,20 +107,15 @@ function reload() {
 }
 
 #start-menu-title-bar {
-    background: linear-gradient(0deg, navy, #1084d0);
+    background: linear-gradient(90deg, navy, #1084d0);
     font-size: large;
     color: silver;
     padding: 5px;
-    writing-mode: vertical-rl;
-    box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-start;
-    width: 30px;
-    height: calc(100% - 6px);
+    transform: rotate(270deg);
+    transform-origin: left top;
+    height: 30px;
     position: absolute;
-    top: 3px;
+    top: 100%;
     left: 3px;
     box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #dfdfdf, inset -2px -2px grey, inset 2px 2px #fff;
 }
