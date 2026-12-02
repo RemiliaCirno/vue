@@ -7,6 +7,14 @@
                 </div>
             </div>
         </div>
+        <!-- 桌面图标 -->
+        <div class="desk-icons">
+            <div v-for="ic in desktopIcons" :key="ic.id" class="desk-icon" :title="ic.label + ' —— 双击打开'"
+                @dblclick="openDesktopWindow(ic.id)">
+                <img :src="ic.icon" alt="" draggable="false" :style="{ objectFit: ic.fit || 'contain' }">
+                <span>{{ ic.label }}</span>
+            </div>
+        </div>
         <!-- wubaka -->
         <div v-if="windowShow.baka" class="window" :class="{ 'closing': windowClosingStatus.baka }"
             :style="{ top: `${position.baka.y}px`, left: `${position.baka.x}px`, 'z-index': zIndexvalue.baka }"
@@ -89,6 +97,38 @@
                 <iframe src="/assets/touhoulike.html" frameborder="0" id="touhoustg"></iframe>
             </div>
         </div>
+        <!-- koishi novel -->
+        <div v-if="windowShow.koishi" class="window" :class="{ 'closing': windowClosingStatus.koishi }"
+            :style="{ top: `${position.koishi.y}px`, left: `${position.koishi.x}px`, 'z-index': zIndexvalue.koishi }"
+            @mousedown.stop="changeZIndex('koishi', 1)" id="koishi">
+            <div class="title-bar" @mousedown.stop="startDrag('koishi', $event)"
+                @touchstart.stop="startTouchDrag('koishi', $event)">
+                <img src="/assets/icos/koishi_eye-0.png" alt="" style="width: 16px;height: 16px;margin-left: 5px;">
+                <div class="title-bar-text">被秋天忘掉</div>
+                <div class="title-bar-controls">
+                    <button aria-label="Close" @click="changeZIndex('koishi', -1); closeWindow('koishi')"></button>
+                </div>
+            </div>
+            <div class="window-body" style="margin: 1px;">
+                <iframe src="/assets/koishi.html" frameborder="0" id="koishibody"></iframe>
+            </div>
+        </div>
+        <!-- netscape -->
+        <div v-if="windowShow.netscape" class="window" :class="{ 'closing': windowClosingStatus.netscape }"
+            :style="{ top: `${position.netscape.y}px`, left: `${position.netscape.x}px`, 'z-index': zIndexvalue.netscape }"
+            @mousedown.stop="changeZIndex('netscape', 1)" id="netscape">
+            <div class="title-bar" @mousedown.stop="startDrag('netscape', $event)"
+                @touchstart.stop="startTouchDrag('netscape', $event)">
+                <img src="/assets/icos/netscape-0.png" alt="" style="width: 16px;height: 16px;margin-left: 5px;">
+                <div class="title-bar-text">Netscape Navigator - [被秋天忘掉]</div>
+                <div class="title-bar-controls">
+                    <button aria-label="Close" @click="changeZIndex('netscape', -1); closeWindow('netscape')"></button>
+                </div>
+            </div>
+            <div class="window-body" style="margin: 1px;">
+                <iframe src="/retro/koishi.html" frameborder="0" id="netscapebody"></iframe>
+            </div>
+        </div>
         <!-- <div id="buttonstart">
     <div><button @click="showWindow('mymusic')">A Music player</button></div>
     <div><button @click="showWindow('lain')">Just Lain 'GOD'</button></div>
@@ -141,6 +181,8 @@ const zIndexvalue = ref({
     lain: 8,
     game: 10,
     touhoustg: 11,
+    koishi: 11,
+    netscape: 11,
 });
 
 let maxZIndex = 0;
@@ -175,6 +217,8 @@ const position = ref<Record<string, WindowPosition>>({
     lain: { x: 200, y: 100 },
     game: { x: 10, y: 200 },
     touhoustg: { x: 200, y: 15 },
+    koishi: { x: 30, y: 60 },
+    netscape: { x: 90, y: 80 },
 });
 
 // 拖动状态
@@ -257,19 +301,32 @@ interface IsClosing {
     lain: boolean;
     closeMusic(): void;  // 添加一个方法
 }
+const desktopIcons = [
+    { id: 'baka', label: '五狸子抱baka', icon: '/assets/wubaka.jpg', fit: 'cover' },
+    { id: 'mymusic', label: 'A Music player', icon: '/assets/icos/wm-4.png' },
+    { id: 'lain', label: "Just Lain'GOD'", icon: '/assets/icos/computer_explorer_cool-0.png' },
+    { id: 'game', label: 'A STG Game', icon: '/assets/icos/joystick-5.png' },
+    { id: 'touhoustg', label: 'Touhou like', icon: '/assets/icos/windows-0.png' },
+    { id: 'koishi', label: '被秋天忘掉', icon: '/assets/icos/koishi_eye-0.png' },
+    { id: 'netscape', label: 'Netscape Navigator', icon: '/assets/icos/netscape-0.png' }
+];
 const windowShow = ref({
-    baka: true,
+    baka: false,
     mymusic: false,
-    lain: true,
-    game: true,
-    touhoustg: true
+    lain: false,
+    game: false,
+    touhoustg: false,
+    koishi: false,
+    netscape: false
 });
 const windowClosingStatus = ref({
     baka: false,
-    mymusic: true,
+    mymusic: false,
     lain: false,
     game: false,
-    touhoustg: false
+    touhoustg: false,
+    koishi: false,
+    netscape: false
 });
 // 定义一个函数来更新窗口状态
 function updateWindowStatus(windowId, status) {
@@ -284,6 +341,15 @@ function updateWindowStatus(windowId, status) {
 // 使用provide将windowStatus和updateWindowStatus提供给后代组件
 provide('windowClosingStatus', windowClosingStatus);
 provide('updateWindowStatus', updateWindowStatus);
+
+function openDesktopWindow(windowId: string) {
+    if (windowShow.value[windowId]) {
+        changeZIndex(windowId, 1);
+        return;
+    }
+    windowClosingStatus.value[windowId] = false;
+    updateWindowStatus(windowId, false);
+}
 
 function closeWindow(windowId: string) {
     windowClosingStatus.value[windowId] = true;
@@ -454,6 +520,40 @@ const dynamicHeight = computed(() => {
 </script>
 
 <style scoped>
+.desk-icons {
+    position: absolute;
+    top: 40px;
+    right: 14px;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    user-select: none;
+}
+
+.desk-icon {
+    width: 84px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    cursor: default;
+    padding: 2px;
+}
+
+.desk-icon img {
+    width: 38px;
+    height: 38px;
+    image-rendering: pixelated;
+}
+
+.desk-icon span {
+    font-size: 12px;
+    line-height: 1.2;
+    color: #fff;
+    text-align: center;
+    text-shadow: 1px 1px 0 #000, 0 0 3px #000;
+}
 #baka {
     background-image: url(/assets/bg_main2.gif);
     /* background-repeat: repeat;
@@ -524,6 +624,30 @@ const dynamicHeight = computed(() => {
 #touhoustg {
     width: 500px;
     height: 800px;
+}
+
+#koishi {
+    position: absolute;
+    width: 760px;
+    height: 560px;
+}
+
+#koishibody {
+    width: 750px;
+    height: 522px;
+    box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #dfdfdf, inset -2px -2px grey, inset 2px 2px #fff;
+}
+
+#netscape {
+    position: absolute;
+    width: 820px;
+    height: 620px;
+}
+
+#netscapebody {
+    width: 810px;
+    height: 582px;
+    box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #dfdfdf, inset -2px -2px grey, inset 2px 2px #fff;
 }
 
 #lainsbody {

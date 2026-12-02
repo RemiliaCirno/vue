@@ -27,6 +27,18 @@
                     <div>A STG Game</div>
                 </button>
             </div>
+            <div>
+                <button @click="closeWindow('koishi')" classs="Game">
+                    <img src="/assets/icos/koishi_eye-0.png" alt="">
+                    <div>被秋天忘掉</div>
+                </button>
+            </div>
+            <div>
+                <button @click="closeWindow('netscape')" classs="Game">
+                    <img src="/assets/icos/netscape-0.png" alt="">
+                    <div style="font-size: x-small;">Netscape Navigator</div>
+                </button>
+            </div>
             <div class="Refresh">
                 <button @click="reload()" class="re">
                     <img src="/assets/icos/msg_error-0.png" alt="">
@@ -62,7 +74,7 @@ function reload() {
 #start-menu-up {
     display: grid;
     position: relative;
-    height: 300px;
+    height: 380px;
     width: 200px;
     z-index: 9999;
     border-radius: 5px;
@@ -79,7 +91,7 @@ function reload() {
     height: 30px;
     transform-origin: left top;
     position: absolute;
-    top: 308px;
+    top: 388px;
     left: 3px;
     box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #dfdfdf, inset -2px -2px grey, inset 2px 2px #fff;
 }
