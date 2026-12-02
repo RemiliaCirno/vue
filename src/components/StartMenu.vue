@@ -23,8 +23,8 @@
             </div>
             <div>
                 <button @click="closeWindow('touhoustg')" classs="Game">
-                    <img src="/assets/icos/joystick-5.png" alt="">
-                    <div>A STG Game</div>
+                    <img src="/assets/icos/windows-0.png" alt="">
+                    <div>Touhou like</div>
                 </button>
             </div>
             <div>
@@ -72,14 +72,21 @@ function reload() {
 
 <style scoped>
 #start-menu-up {
-    display: grid;
+    display: flex;
+    flex-direction: column;
     position: relative;
-    height: 380px;
+    min-height: 380px;
+    height: auto;
     width: 200px;
     z-index: 9999;
     border-radius: 5px;
     overflow: hidden;
-    justify-content: end;
+}
+
+#buttonstart {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
 }
 
 #start-menu-title-bar {
@@ -128,6 +135,7 @@ img {
 }
 
 .Refresh {
-    margin-top: 100px;
+    margin-top: auto;
+    padding-top: 16px;
 }
 </style>
