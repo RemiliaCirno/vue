@@ -96,12 +96,16 @@ function reload() {
     font-size: large;
     color: silver;
     padding: 5px;
-    transform: rotate(270deg);
-    width: 296px;
-    height: 30px;
-    transform-origin: left top;
+    writing-mode: vertical-rl;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    width: 30px;
+    height: calc(100% - 6px);
     position: absolute;
-    top: 100%;
+    top: 3px;
     left: 3px;
     box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #dfdfdf, inset -2px -2px grey, inset 2px 2px #fff;
 }
