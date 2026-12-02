@@ -599,20 +599,17 @@ const dynamicHeight = computed(() => {
 }
 
 #game {
-    padding: 0;
     margin: 0;
     color: #c1b492;
     width: 300px;
     height: 600px;
     transition: height 0.2s linear, opacity 0.2s linear;
     position: absolute;
-    box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #dfdfdf, inset -2px -2px grey, inset 2px 2px #fff;
 }
 
 #stg {
-    width: 300px;
-    height: 577px;
-    box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #dfdfdf, inset -2px -2px grey, inset 2px 2px #fff;
+    width: 292px;
+    height: 566px;
 }
 
 #touhoustggame {
