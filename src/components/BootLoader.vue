@@ -128,23 +128,29 @@ const handleKeyPress = (e) => {
 }
 
 .progress-bar {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
     border: 2px solid white;
-    padding: 2px;
+    padding: 3px;
     margin: 20px 0;
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
+    gap: 4px;
 }
 
 .progress-segment {
-    width: 24px;
-    height: 24px;
-    margin: 2px;
-    background-color: #C0C0C0;
-    transition: background-color 0.3s;
+    flex: 1 1 0;
+    min-width: 0;
+    height: 22px;
+    box-sizing: border-box;
+    background-color: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.35);
 }
 
 .progress-segment.active {
     background-color: #FFFFFF;
+    border-color: #FFFFFF;
 }
 
 .status-text {
@@ -180,6 +186,41 @@ const handleKeyPress = (e) => {
 
     to {
         transform: translateY(100%);
+    }
+}
+
+@media (max-width: 640px) {
+    .boot-container {
+        width: 92%;
+    }
+
+    .boot-container :deep(img) {
+        width: 70% !important;
+        margin-left: 0 !important;
+    }
+
+    .boot-container h1 {
+        font-size: 2.2rem;
+        margin: 12px 0;
+        white-space: nowrap;
+    }
+
+    .boot-container h3 {
+        font-size: 0.95rem;
+        margin: 6px 0;
+    }
+
+    .status-text {
+        font-size: 0.9rem;
+    }
+
+    .progress-segment {
+        height: 14px;
+    }
+
+    .progress-bar {
+        gap: 3px;
+        padding: 2px;
     }
 }
 </style>
