@@ -1,4 +1,5 @@
 <template>
+    <transition name="menu">
     <div v-if="isOpen" class="window" id="start-menu-up" ref="menuEl">
         <div class="title-bar" id="start-menu-title-bar" :style="{ width: menuWidth + 'px' }">
             <span class="start-menu-title">WDNMD 98 Simulator for NAVI</span>
@@ -47,6 +48,7 @@
             </div>
         </div>
     </div>
+    </transition>
 </template>
 
 <script setup>
@@ -96,6 +98,21 @@ function reload() {
     z-index: 9999;
     border-radius: 5px;
     overflow: hidden;
+    transform-origin: left bottom;
+}
+
+.menu-enter-active {
+    transition: transform .13s cubic-bezier(.22, .9, .34, 1.15), opacity .11s ease-out;
+}
+
+.menu-leave-active {
+    transition: transform .09s ease-in, opacity .09s ease-in;
+}
+
+.menu-enter-from,
+.menu-leave-to {
+    opacity: 0;
+    transform: translateY(14px) scaleY(.94);
 }
 
 #buttonstart {
